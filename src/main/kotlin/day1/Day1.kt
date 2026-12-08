@@ -11,3 +11,8 @@ fun Map<Id, Frequency>.getNMostFrequentIds(n: Int) : List<Id> = toList()
     .sortedByDescending { (_, count) -> count }
     .take(3)
     .map { (id, _) -> id }
+
+fun Map<Id, Frequency>.getNLeastFrequentIds(n: Int) : List<Id> = toList()
+    .sortedByDescending { (_, count) -> count }
+    .takeLast(3)
+    .map { (id, _) -> id }
