@@ -19,5 +19,19 @@ class Day2KtTest {
         val program = readInput(2)
         assertThat(travel(waypoints, program)).isEqualTo(3681)
     }
+
+    @Test
+    fun `part 2 - example input`() {
+        assertThat(travelFurther(waypoints, "rybryb")).isEqualTo(32)
+        assertThat(travelFurther(waypoints, "vrvbvg")).isEqualTo(33)
+        assertThat(travelFurther(waypoints, "groovyyoyo")).isEqualTo(55)
+        assertThat(travelFurther(waypoints, "roygbvroygbvroygbv")).isEqualTo(103)
+    }
+
+    @Test
+    fun `part 2 - puzzle input`() {
+        val program = readInput(2)
+        assertThat(travelFurther(waypoints, program)).isEqualTo(5935)
+    }
 }
 

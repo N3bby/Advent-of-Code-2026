@@ -19,3 +19,20 @@ fun travel(waypoints: Sequence<Char>, inputProgram: String, debug: Boolean = fal
     }
     return idx
 }
+
+fun travelFurther(waypoints: Sequence<Char>, inputProgram: String): Int {
+    var program = inputProgram.toList()
+
+    var idx = 0
+    while (program.isNotEmpty()) {
+        val availableInstructions = program.toSet()
+
+        val furthestTravellingInstruction = availableInstructions
+            .maxBy { travel(waypoints.drop(idx), it.toString()) }
+
+        program = program - furthestTravellingInstruction
+        idx += travel(waypoints.drop(idx), furthestTravellingInstruction.toString())
+    }
+
+    return idx
+}
