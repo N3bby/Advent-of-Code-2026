@@ -1,10 +1,11 @@
 package day2
 
-val waypoints = sequence {
-    while (true) yieldAll("roygbv".toList())
-}
+import util.RepeatingList
+import util.repeatingListOf
 
-fun travel(waypoints: Sequence<Char>, inputProgram: String, debug: Boolean = false): Int {
+val waypoints = repeatingListOf("roygbv")
+
+fun travel(waypoints: RepeatingList<Char>, inputProgram: String, debug: Boolean = false): Int {
     val program = inputProgram.toList()
 
     var idx = 0
@@ -20,7 +21,7 @@ fun travel(waypoints: Sequence<Char>, inputProgram: String, debug: Boolean = fal
     return idx
 }
 
-fun travelFurther(waypoints: Sequence<Char>, inputProgram: String): Int {
+fun travelFurther(waypoints: RepeatingList<Char>, inputProgram: String): Int {
     var program = inputProgram.toList()
 
     var idx = 0

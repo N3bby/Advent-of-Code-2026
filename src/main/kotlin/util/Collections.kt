@@ -65,3 +65,41 @@ fun <T> List<T>.firstUsingBinarySearchIndexed(predicate: (IndexedValue<T>) -> Bo
         null
     }
 }
+
+data class RepeatingList<T>(private val items: List<T>, private val offset: Int = 0): Iterable<T> {
+
+    operator fun get(i: Int) = items[(i + offset) % items.size]
+
+    fun drop(i: Int) = copy(offset = i + offset)
+
+    fun indexOf(value: T): Int {
+        if (value !in items) return -1
+
+        for([index, item] in iterator().withIndex()) {
+            if (item == value) return index
+        }
+
+        throw IllegalStateException()
+    }
+
+    fun take(i: Int) = iterator().take(i)
+
+    override fun iterator(): Iterator<T> = object : Iterator<T> {
+        var index = 0
+
+        override fun next(): T {
+            val value = this@RepeatingList[index]
+            index++
+            return value
+        }
+
+        override fun hasNext(): Boolean = true
+    }
+
+}
+
+fun repeatingListOf(text: String): RepeatingList<Char> = RepeatingList(text.toList())
+
+fun <T> Iterator<T>.take(amount: Int): List<T> {
+    return (0..<amount).map { next() }
+}
